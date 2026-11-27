@@ -1,0 +1,45 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  017ACCA80B784BF3BDE70B14 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38127CCF2B61461786B68B31 /* AppDelegate.swift */; };
+  45BA79D6790B45FDB889E83B /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42DDCEF9FBFA48A4BA649621 /* SceneDelegate.swift */; };
+  43DAB33C51DF4C679CE99927 /* Hero.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F907FB2C06D43AC8959CFE8 /* Hero.swift */; };
+  19AFA03F49C9409B844884D3 /* HeroAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFA8FFEC134E4063A8E1444E /* HeroAPI.swift */; };
+  FF802ADFC4464A7BAC58FFAE /* HeroCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0B789D51F6644EBA17A8205 /* HeroCell.swift */; };
+  1AA48B0FAE0A4DD2A80D461B /* HeroesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ACDCE4E917047A48FF3851F /* HeroesViewController.swift */; };
+  DBA9A9E3356B474BBD1873B3 /* HeroDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A376BF3898AA484699339D06 /* HeroDetailViewController.swift */; };
+  38127CCF2B61461786B68B31 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+  42DDCEF9FBFA48A4BA649621 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+  3F907FB2C06D43AC8959CFE8 /* Hero.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hero.swift; sourceTree = "<group>"; };
+  EFA8FFEC134E4063A8E1444E /* HeroAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroAPI.swift; sourceTree = "<group>"; };
+  C0B789D51F6644EBA17A8205 /* HeroCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCell.swift; sourceTree = "<group>"; };
+  8ACDCE4E917047A48FF3851F /* HeroesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroesViewController.swift; sourceTree = "<group>"; };
+  A376BF3898AA484699339D06 /* HeroDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroDetailViewController.swift; sourceTree = "<group>"; };
+  26D64DDF63604612BB0B81A8 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 93FA01C6E1FE488A931D4878 /* Main.storyboard */; };
+  93FA01C6E1FE488A931D4878 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Main.storyboard; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+  FD628C9CCE894B839218AE5B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = ECB4756573644E5B9C992540 /* LaunchScreen.storyboard */; };
+  ECB4756573644E5B9C992540 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+  141448D59B2046C6BB8705A8 /* Assets in Resources */ = {isa = PBXBuildFile; fileRef = 9D1994FE0A1841E198552EC2 /* Assets.xcassets */; };
+  9D1994FE0A1841E198552EC2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+  4755B55F66604E8D8EB4671B /* SuperheroesLab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SuperheroesLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  ED58B4CB421E466585D26295 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (017ACCA80B784BF3BDE70B14 /* AppDelegate.swift in Sources */, 45BA79D6790B45FDB889E83B /* SceneDelegate.swift in Sources */, 43DAB33C51DF4C679CE99927 /* Hero.swift in Sources */, 19AFA03F49C9409B844884D3 /* HeroAPI.swift in Sources */, FF802ADFC4464A7BAC58FFAE /* HeroCell.swift in Sources */, 1AA48B0FAE0A4DD2A80D461B /* HeroesViewController.swift in Sources */, DBA9A9E3356B474BBD1873B3 /* HeroDetailViewController.swift in Sources */,); runOnlyForDeploymentPostprocessing = 0; };
+  0B7D116F791949C4980F4D0A /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (26D64DDF63604612BB0B81A8 /* Main.storyboard in Resources */, FD628C9CCE894B839218AE5B /* LaunchScreen.storyboard in Resources */, 141448D59B2046C6BB8705A8 /* Assets in Resources */,); runOnlyForDeploymentPostprocessing = 0; };
+  8F42D3EA4FDC427F9E18897D /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  D4471FFE53854D309FCE6789 = {isa = PBXGroup; children = (B4DAEF94518E4969A3E3E642 /* SuperheroesLab */, F154DFD90B4D4574A2FC7796 /* Products */,); sourceTree = "<group>"; };
+  B4DAEF94518E4969A3E3E642 /* SuperheroesLab */ = {isa = PBXGroup; children = (38127CCF2B61461786B68B31 /* AppDelegate.swift */, 42DDCEF9FBFA48A4BA649621 /* SceneDelegate.swift */, 3F907FB2C06D43AC8959CFE8 /* Hero.swift */, EFA8FFEC134E4063A8E1444E /* HeroAPI.swift */, C0B789D51F6644EBA17A8205 /* HeroCell.swift */, 8ACDCE4E917047A48FF3851F /* HeroesViewController.swift */, A376BF3898AA484699339D06 /* HeroDetailViewController.swift */, 93FA01C6E1FE488A931D4878 /* Main.storyboard */, ECB4756573644E5B9C992540 /* LaunchScreen.storyboard */, 9D1994FE0A1841E198552EC2 /* Assets.xcassets */, 713B27ACC5E84D489937C1D4 /* Info.plist */,); path = SuperheroesLab; sourceTree = "<group>"; };
+  713B27ACC5E84D489937C1D4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+  F154DFD90B4D4574A2FC7796 /* Products */ = {isa = PBXGroup; children = (4755B55F66604E8D8EB4671B /* SuperheroesLab.app */,); name = Products; sourceTree = "<group>"; };
+  A8CCC34BA912481F9416F4D1 /* SuperheroesLab */ = {isa = PBXNativeTarget; buildConfigurationList = F54304BF14964DA9955336DB; buildPhases = (ED58B4CB421E466585D26295 /* Sources */, 8F42D3EA4FDC427F9E18897D /* Frameworks */, 0B7D116F791949C4980F4D0A /* Resources */,); buildRules = (); dependencies = (); name = SuperheroesLab; productName = SuperheroesLab; productReference = 4755B55F66604E8D8EB4671B /* SuperheroesLab.app */; productType = "com.apple.product-type.application"; };
+  0629F70C71F5444FB4E0A8CF /* Project object */ = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; TargetAttributes = { A8CCC34BA912481F9416F4D1 = {CreatedOnToolsVersion = 16.0; }; }; }; buildConfigurationList = 2EAD4B8E4165458D8B79EEC2; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = D4471FFE53854D309FCE6789; productRefGroup = F154DFD90B4D4574A2FC7796; projectDirPath = ""; projectRoot = ""; targets = (A8CCC34BA912481F9416F4D1,); };
+  35E60576437040448127335C /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Debug; };
+  85C85F0F310948A7AA91D19E /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Release; };
+  2EAD4B8E4165458D8B79EEC2 /* Build configuration list */ = {isa = XCConfigurationList; buildConfigurations = (35E60576437040448127335C /* Debug */, 85C85F0F310948A7AA91D19E /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  06F112316A2E4FCA88545480 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = SuperheroesLab/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 15.0; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.saya.SuperheroesLab; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Debug; };
+  DE84DAB4ECC545CEA7774FFB /* Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = SuperheroesLab/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 15.0; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.saya.SuperheroesLab; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Release; };
+  F54304BF14964DA9955336DB /* Build configuration list */ = {isa = XCConfigurationList; buildConfigurations = (06F112316A2E4FCA88545480 /* Debug */, DE84DAB4ECC545CEA7774FFB /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ };
+ rootObject = 0629F70C71F5444FB4E0A8CF /* Project object */;
+}

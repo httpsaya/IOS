@@ -1,0 +1,533 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="navRoot">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies/>
+    <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23500"/>
+    <scenes>
+        <scene sceneID="navScene">
+            <objects>
+                <navigationController id="navRoot" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="navBar"/>
+                    <connections>
+                        <segue destination="listVC" kind="relationship" relationship="rootViewController" id="rootSeg"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr1" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="listScene">
+            <objects>
+                <viewController id="listVC" customClass="HeroesViewController" customModule="SuperheroesLab" customModuleProvider="target" sceneMemberID="viewController" userInterfaceStyle="dark">
+                    <view key="view" contentMode="scaleToFill" id="listView">
+                        <rect key="frame" x="0" y="0" width="393" height="852"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" translatesAutoresizingMaskIntoConstraints="NO" id="heroesTable" dataMode="prototypes">
+                                <rect key="frame" x="0" y="0" width="393" height="730"/>
+                                <prototypes>
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="HeroCell" rowHeight="78" id="cellHero" customClass="HeroCell" customModule="SuperheroesLab" customModuleProvider="target">
+                                        <rect key="frame" x="0" y="0" width="393" height="78"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" contentMode="center" id="cellContent">
+                                            <rect key="frame" x="0" y="0" width="393" height="78"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Superhero" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label100">
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="19"/>
+                                                    <rect key="frame" x="20" y="18" width="295" height="40"/>
+                                                </label>
+                                                <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="genderIcon">
+                                                    <rect key="frame" x="335" y="22" width="24" height="24"/>
+                                                </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="label100" firstAttribute="leading" id="cn101" secondItem="cellContent" secondAttribute="leading" constant="20"/>
+                                                <constraint firstItem="label100" firstAttribute="centerY" id="cn102" secondItem="cellContent" secondAttribute="centerY"/>
+                                                <constraint firstItem="genderIcon" firstAttribute="trailing" id="cn103" secondItem="cellContent" secondAttribute="trailing" constant="-24"/>
+                                                <constraint firstItem="genderIcon" firstAttribute="centerY" id="cn104" secondItem="cellContent" secondAttribute="centerY"/>
+                                                <constraint firstItem="genderIcon" firstAttribute="width" id="cn105" constant="26"/>
+                                                <constraint firstItem="genderIcon" firstAttribute="height" id="cn106" constant="26"/>
+                                                <constraint firstItem="label100" firstAttribute="trailing" id="cn107" secondItem="genderIcon" secondAttribute="leading" constant="-16"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="heroNameLabel" destination="label100" id="out108"/>
+                                            <outlet property="genderImageView" destination="genderIcon" id="out109"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" style="large" hidesWhenStopped="YES" translatesAutoresizingMaskIntoConstraints="NO" id="loadingSpinner" hidden="YES">
+                                <rect key="frame" x="170" y="390" width="40" height="40"/>
+                            </activityIndicatorView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Loading heroes..." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label110">
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <rect key="frame" x="70" y="440" width="260" height="40"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="listSafe"/>
+                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="heroesTable" firstAttribute="top" id="cn111" secondItem="listSafe" secondAttribute="top"/>
+                            <constraint firstItem="heroesTable" firstAttribute="bottom" id="cn112" secondItem="listSafe" secondAttribute="bottom"/>
+                            <constraint firstItem="heroesTable" firstAttribute="leading" id="cn113" secondItem="listSafe" secondAttribute="leading"/>
+                            <constraint firstItem="heroesTable" firstAttribute="trailing" id="cn114" secondItem="listSafe" secondAttribute="trailing"/>
+                            <constraint firstItem="loadingSpinner" firstAttribute="centerX" id="cn115" secondItem="listView" secondAttribute="centerX"/>
+                            <constraint firstItem="loadingSpinner" firstAttribute="centerY" id="cn116" secondItem="listView" secondAttribute="centerY"/>
+                            <constraint firstItem="label110" firstAttribute="centerX" id="cn117" secondItem="listView" secondAttribute="centerX"/>
+                            <constraint firstItem="label110" firstAttribute="top" id="cn118" secondItem="loadingSpinner" secondAttribute="bottom" constant="12"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="tableView" destination="heroesTable" id="out119"/>
+                        <outlet property="activityIndicator" destination="loadingSpinner" id="out120"/>
+                        <outlet property="messageLabel" destination="label110" id="out121"/>
+                    </connections>
+                    <navigationItem key="navigationItem" title="Heroes" id="listNavItem"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr2" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="detailScene">
+            <objects>
+                <viewController storyboardIdentifier="HeroDetailViewController" id="detailVC" customClass="HeroDetailViewController" customModule="SuperheroesLab" customModuleProvider="target" sceneMemberID="viewController" userInterfaceStyle="dark">
+                    <view key="view" contentMode="scaleToFill" id="detailView">
+                        <rect key="frame" x="0" y="0" width="393" height="852"/>
+                        <viewLayoutGuide key="safeArea" id="detailSafe"/>
+                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="scroll">
+                                <rect key="frame" x="0" y="0" width="393" height="750"/>
+                                <viewLayoutGuide key="contentLayoutGuide" id="contentGuide"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="frameGuide"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="17" translatesAutoresizingMaskIntoConstraints="NO" id="stack122">
+                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                        <subviews>
+                                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="heroImage">
+                                                <rect key="frame" x="0" y="0" width="349" height="290"/>
+                                                <constraints>
+                                                    <constraint firstItem="heroImage" firstAttribute="height" id="cn123" constant="290"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Hero" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" translatesAutoresizingMaskIntoConstraints="NO" id="label124">
+                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Publisher" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label125">
+                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="POWER STATS" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label126">
+                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="19"/>
+                                                <color key="textColor" red="0.94" green="0.94" blue="0.94" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="stack127">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stack128">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Strength" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label129">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="0 / 100" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label130">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <progressView opaque="NO" contentMode="scaleToFill" progress="0.25" translatesAutoresizingMaskIntoConstraints="NO" id="progress0">
+                                                        <rect key="frame" x="0" y="0" width="340" height="5"/>
+                                                    </progressView>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="stack131">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stack132">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Strength" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label133">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="0 / 100" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label134">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <progressView opaque="NO" contentMode="scaleToFill" progress="0.25" translatesAutoresizingMaskIntoConstraints="NO" id="progress1">
+                                                        <rect key="frame" x="0" y="0" width="340" height="5"/>
+                                                    </progressView>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="stack135">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stack136">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Strength" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label137">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="0 / 100" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label138">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <progressView opaque="NO" contentMode="scaleToFill" progress="0.25" translatesAutoresizingMaskIntoConstraints="NO" id="progress2">
+                                                        <rect key="frame" x="0" y="0" width="340" height="5"/>
+                                                    </progressView>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="stack139">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stack140">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Strength" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label141">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="0 / 100" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label142">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <progressView opaque="NO" contentMode="scaleToFill" progress="0.25" translatesAutoresizingMaskIntoConstraints="NO" id="progress3">
+                                                        <rect key="frame" x="0" y="0" width="340" height="5"/>
+                                                    </progressView>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="stack143">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stack144">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Strength" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label145">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="0 / 100" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label146">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <progressView opaque="NO" contentMode="scaleToFill" progress="0.25" translatesAutoresizingMaskIntoConstraints="NO" id="progress4">
+                                                        <rect key="frame" x="0" y="0" width="340" height="5"/>
+                                                    </progressView>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="stack147">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stack148">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Strength" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label149">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="0 / 100" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label150">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <progressView opaque="NO" contentMode="scaleToFill" progress="0.25" translatesAutoresizingMaskIntoConstraints="NO" id="progress5">
+                                                        <rect key="frame" x="0" y="0" width="340" height="5"/>
+                                                    </progressView>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="THE STORY" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label151">
+                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="19"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stack152">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="stack153">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Field" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label154">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Unknown" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="2" translatesAutoresizingMaskIntoConstraints="NO" id="label155">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sep156">
+                                                        <rect key="frame" x="0" y="0" width="340" height="1"/>
+                                                        <color key="backgroundColor" red="0.14" green="0.14" blue="0.14" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <constraints>
+                                                            <constraint firstItem="sep156" firstAttribute="height" id="cn157" constant="1"/>
+                                                        </constraints>
+                                                    </view>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stack158">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="stack159">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Field" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label160">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Unknown" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="2" translatesAutoresizingMaskIntoConstraints="NO" id="label161">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sep162">
+                                                        <rect key="frame" x="0" y="0" width="340" height="1"/>
+                                                        <color key="backgroundColor" red="0.14" green="0.14" blue="0.14" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <constraints>
+                                                            <constraint firstItem="sep162" firstAttribute="height" id="cn163" constant="1"/>
+                                                        </constraints>
+                                                    </view>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stack164">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="stack165">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Field" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label166">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Unknown" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="2" translatesAutoresizingMaskIntoConstraints="NO" id="label167">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sep168">
+                                                        <rect key="frame" x="0" y="0" width="340" height="1"/>
+                                                        <color key="backgroundColor" red="0.14" green="0.14" blue="0.14" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <constraints>
+                                                            <constraint firstItem="sep168" firstAttribute="height" id="cn169" constant="1"/>
+                                                        </constraints>
+                                                    </view>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stack170">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="stack171">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Field" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label172">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Unknown" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="2" translatesAutoresizingMaskIntoConstraints="NO" id="label173">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sep174">
+                                                        <rect key="frame" x="0" y="0" width="340" height="1"/>
+                                                        <color key="backgroundColor" red="0.14" green="0.14" blue="0.14" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <constraints>
+                                                            <constraint firstItem="sep174" firstAttribute="height" id="cn175" constant="1"/>
+                                                        </constraints>
+                                                    </view>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stack176">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="stack177">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Field" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label178">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Unknown" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="2" translatesAutoresizingMaskIntoConstraints="NO" id="label179">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sep180">
+                                                        <rect key="frame" x="0" y="0" width="340" height="1"/>
+                                                        <color key="backgroundColor" red="0.14" green="0.14" blue="0.14" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <constraints>
+                                                            <constraint firstItem="sep180" firstAttribute="height" id="cn181" constant="1"/>
+                                                        </constraints>
+                                                    </view>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stack182">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="stack183">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Field" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label184">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Unknown" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="2" translatesAutoresizingMaskIntoConstraints="NO" id="label185">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sep186">
+                                                        <rect key="frame" x="0" y="0" width="340" height="1"/>
+                                                        <color key="backgroundColor" red="0.14" green="0.14" blue="0.14" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <constraints>
+                                                            <constraint firstItem="sep186" firstAttribute="height" id="cn187" constant="1"/>
+                                                        </constraints>
+                                                    </view>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stack188">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="stack189">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Field" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label190">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Unknown" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="2" translatesAutoresizingMaskIntoConstraints="NO" id="label191">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sep192">
+                                                        <rect key="frame" x="0" y="0" width="340" height="1"/>
+                                                        <color key="backgroundColor" red="0.14" green="0.14" blue="0.14" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <constraints>
+                                                            <constraint firstItem="sep192" firstAttribute="height" id="cn193" constant="1"/>
+                                                        </constraints>
+                                                    </view>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stack194">
+                                                <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="fill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="stack195">
+                                                        <rect key="frame" x="0" y="0" width="340" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Field" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label196">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Unknown" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="2" translatesAutoresizingMaskIntoConstraints="NO" id="label197">
+                                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Powered by Superhero API" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="label198">
+                                                <rect key="frame" x="0" y="0" width="320" height="27"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                <color key="textColor" red="0.7" green="0.7" blue="0.7" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </label>
+                                        </subviews>
+                                        <rect key="frame" x="22" y="20" width="349" height="1020"/>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="stack122" firstAttribute="top" id="cn199" secondItem="contentGuide" secondAttribute="top" constant="22"/>
+                                    <constraint firstItem="stack122" firstAttribute="bottom" id="cn200" secondItem="contentGuide" secondAttribute="bottom" constant="-26"/>
+                                    <constraint firstItem="stack122" firstAttribute="leading" id="cn201" secondItem="contentGuide" secondAttribute="leading" constant="22"/>
+                                    <constraint firstItem="stack122" firstAttribute="trailing" id="cn202" secondItem="contentGuide" secondAttribute="trailing" constant="-22"/>
+                                    <constraint firstItem="stack122" firstAttribute="width" id="cn203" secondItem="frameGuide" secondAttribute="width" constant="-44"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="scroll" firstAttribute="top" id="cn204" secondItem="detailSafe" secondAttribute="top"/>
+                            <constraint firstItem="scroll" firstAttribute="bottom" id="cn205" secondItem="detailSafe" secondAttribute="bottom"/>
+                            <constraint firstItem="scroll" firstAttribute="leading" id="cn206" secondItem="detailSafe" secondAttribute="leading"/>
+                            <constraint firstItem="scroll" firstAttribute="trailing" id="cn207" secondItem="detailSafe" secondAttribute="trailing"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="heroImageView" destination="heroImage" id="out208"/>
+                        <outlet property="heroNameLabel" destination="label124" id="out209"/>
+                        <outlet property="heroSubtitleLabel" destination="label125" id="out210"/>
+                        <outlet property="statsTitleLabel" destination="label126" id="out211"/>
+                        <outletCollection property="statNameLabels" destination="label129" id="out212"/>
+                        <outletCollection property="statNameLabels" destination="label133" id="out213"/>
+                        <outletCollection property="statNameLabels" destination="label137" id="out214"/>
+                        <outletCollection property="statNameLabels" destination="label141" id="out215"/>
+                        <outletCollection property="statNameLabels" destination="label145" id="out216"/>
+                        <outletCollection property="statNameLabels" destination="label149" id="out217"/>
+                        <outletCollection property="statValueLabels" destination="label130" id="out218"/>
+                        <outletCollection property="statValueLabels" destination="label134" id="out219"/>
+                        <outletCollection property="statValueLabels" destination="label138" id="out220"/>
+                        <outletCollection property="statValueLabels" destination="label142" id="out221"/>
+                        <outletCollection property="statValueLabels" destination="label146" id="out222"/>
+                        <outletCollection property="statValueLabels" destination="label150" id="out223"/>
+                        <outletCollection property="statBars" destination="progress0" id="out224"/>
+                        <outletCollection property="statBars" destination="progress1" id="out225"/>
+                        <outletCollection property="statBars" destination="progress2" id="out226"/>
+                        <outletCollection property="statBars" destination="progress3" id="out227"/>
+                        <outletCollection property="statBars" destination="progress4" id="out228"/>
+                        <outletCollection property="statBars" destination="progress5" id="out229"/>
+                        <outletCollection property="infoNameLabels" destination="label154" id="out230"/>
+                        <outletCollection property="infoNameLabels" destination="label160" id="out231"/>
+                        <outletCollection property="infoNameLabels" destination="label166" id="out232"/>
+                        <outletCollection property="infoNameLabels" destination="label172" id="out233"/>
+                        <outletCollection property="infoNameLabels" destination="label178" id="out234"/>
+                        <outletCollection property="infoNameLabels" destination="label184" id="out235"/>
+                        <outletCollection property="infoNameLabels" destination="label190" id="out236"/>
+                        <outletCollection property="infoNameLabels" destination="label196" id="out237"/>
+                        <outletCollection property="infoValueLabels" destination="label155" id="out238"/>
+                        <outletCollection property="infoValueLabels" destination="label161" id="out239"/>
+                        <outletCollection property="infoValueLabels" destination="label167" id="out240"/>
+                        <outletCollection property="infoValueLabels" destination="label173" id="out241"/>
+                        <outletCollection property="infoValueLabels" destination="label179" id="out242"/>
+                        <outletCollection property="infoValueLabels" destination="label185" id="out243"/>
+                        <outletCollection property="infoValueLabels" destination="label191" id="out244"/>
+                        <outletCollection property="infoValueLabels" destination="label197" id="out245"/>
+                    </connections>
+                    <navigationItem key="navigationItem" title="Profile" id="detailNavItem"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr3" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+</document>
